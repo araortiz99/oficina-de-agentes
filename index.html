@@ -24,9 +24,33 @@ header{border-bottom:2px solid #59476e}.mark,.by,.hud,.profile-code,.room strong
 .actions button[aria-pressed=true]{background:#ffd191;color:#2d2139}.out{background:#362947;border-radius:0;border-color:#e8ad73}
 kbd{font:inherit;background:#574264;padding:1px 4px;color:#fff}
 @media(max-width:430px){.rooms{grid-template-columns:1fr 1fr}.room{min-height:103px}}
+
+.workbench{scroll-margin-top:1rem}.workbench label{display:block;margin:.65rem 0}.workbench input,.workbench textarea,.workbench select{width:100%;font:inherit;padding:.55rem;background:#1d1829;border:1px solid var(--line);color:var(--ink)}.workbench button,.desk,.consult{font:inherit;padding:.48rem .75rem;background:#392d4e;border:2px solid var(--line);color:#ffe3a9;min-height:44px}.desk{width:100%;margin-top:13px;text-align:left;font-weight:bold}.workbench button[type=submit]{background:#ffd191;color:#2d2139}.workbench fieldset{border:1px solid var(--line);margin:1rem 0;padding:1rem}.workbench input[type=checkbox]{width:auto;margin-right:.45rem}.workbench li{margin:.35rem 0}.team-row,.work-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.team-row button{min-width:44px}.contribution{padding:1rem;border:1px solid var(--line);margin:1rem 0;overflow-wrap:anywhere}.contribution h4{margin:0 0 .6rem}.contribution p{white-space:pre-wrap}.workbench [hidden]{display:none}
 </style><body><div class="wrap"><header><span class="mark">✦ AgentSAP</span><span class="by">Portfolio de Andrea Ortiz</span></header><main><section class="hero"><h1>Oficina de<br>agentes<span style="color:#8255cd">.</span></h1><p>Recorré la oficina y descubrí qué aporta cada perfil a un flujo de análisis funcional y QA.</p></section>
-<div class="layout"><section class="floor" aria-label="Salas de la oficina"><p class="hud" id="map-help">Usá <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> en el mapa o tocá una sala.</p><div class="rooms" id="rooms" aria-describedby="map-help"></div><p class="hud" id="progress" aria-live="polite" style="margin:15px 0 0"></p><div class="core">✦ Base de conocimiento<small>Reglas, evidencias y decisiones con fuente y versión.</small></div></section><section class="panel" id="profile" aria-live="polite"><p id="profile-id" class="profile-code"></p><h2 id="profile-title"></h2><p id="profile-desc"></p><dl><dt>Recibe</dt><dd id="profile-in"></dd><dt>Entrega</dt><dd id="profile-out"></dd></dl></section></div>
-<section class="demo" aria-labelledby="demo-title"><h2 id="demo-title">Probá un recorrido</h2><p>Demo interactiva · Un formulario debe avisar cuando falta completar un campo obligatorio.</p><div class="actions" id="steps"></div><div class="out" aria-live="polite"><strong id="step-title"></strong><p id="step-text"></p></div><p>La demo muestra entregas ilustrativas. En el flujo de trabajo, el equipo revisa los borradores y confirma los resultados con evidencia.</p></section></main><footer class="footer">Andrea Ortiz · Análisis funcional, QA y automatización</footer></div>
+<div class="layout"><section class="floor" aria-label="Salas de la oficina"><p class="hud" id="map-help">Usá <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> en el mapa o tocá una sala.</p><div class="rooms" id="rooms" aria-describedby="map-help"></div><p class="hud" id="progress" aria-live="polite" style="margin:15px 0 0"></p><button type="button" class="desk" id="desk">▣ Mesa de trabajo</button><div class="core">✦ Base de conocimiento<small>Reglas, evidencias y decisiones con fuente y versión.</small></div></section><section class="panel" id="profile" aria-live="polite"><p id="profile-id" class="profile-code"></p><h2 id="profile-title"></h2><p id="profile-desc"></p><dl><dt>Recibe</dt><dd id="profile-in"></dd><dt>Entrega</dt><dd id="profile-out"></dd></dl><button type="button" class="consult" id="consult">Consultar a este perfil</button></section></div>
+<section class="demo" aria-labelledby="demo-title"><h2 id="demo-title">Probá un recorrido</h2><p>Demo interactiva · Un formulario debe avisar cuando falta completar un campo obligatorio.</p><div class="actions" id="steps"></div><div class="out" aria-live="polite"><strong id="step-title"></strong><p id="step-text"></p></div><p>La demo muestra entregas ilustrativas. En el flujo de trabajo, el equipo revisa los borradores y confirma los resultados con evidencia.</p></section>
+
+<section class="demo workbench" id="workbench" aria-labelledby="desk-title">
+<h2 id="desk-title">Mesa de trabajo</h2>
+<p>Demo pública con respuestas simuladas. Usá temas y contexto ficticios.</p>
+<form id="brief">
+<label>Tema <input id="topic" required maxlength="180"></label>
+<label>Qué querés obtener <textarea id="goal" required maxlength="600" rows="2"></textarea></label>
+<label>Contexto opcional <textarea id="context" maxlength="1500" rows="2"></textarea></label>
+<div class="work-actions"><button type="button" id="sample">Cargar ejemplo de formulario</button><button type="button" id="suggest">Sugerir equipo</button></div>
+<p id="suggestion" role="status"></p>
+<fieldset><legend>Perfiles y orden de intervención</legend><div id="choices"></div><ol id="order"></ol></fieldset>
+<button type="submit">Iniciar sesión de trabajo</button>
+</form>
+<p id="office-status" role="status"></p>
+<section id="session" hidden aria-labelledby="session-title">
+<h3 id="session-title" tabindex="-1"></h3><p id="session-goal"></p>
+<div id="transcript" aria-label="Aportes de la sesión"></div>
+<form id="follow-up"><label>Perfil <select id="follow-profile"></select></label>
+<label>Respuesta o pedido de revisión <textarea id="message" maxlength="1000" rows="2"></textarea></label>
+<div class="work-actions"><button type="submit" name="action" value="reply">Responder</button><button type="submit" name="action" value="review">Pedir revisión</button><button type="submit" name="action" value="add">Sumar perfil</button><button type="button" id="close-round">Cerrar ronda y resumir</button></div>
+</form><section id="summary" aria-label="Resumen de la ronda" hidden></section>
+</section></section></main><footer class="footer">Andrea Ortiz · Análisis funcional, QA y automatización</footer></div>
 <script>
 const profiles=[
 ['functional-designer','Diseño funcional','📘','#e4edff','Convierte una necesidad en reglas observables.','Necesidad, proceso y fuentes disponibles.','Reglas, criterios de aceptación y preguntas abiertas.','Criterio propuesto','Si el campo obligatorio está vacío, el formulario indica cuál falta y conserva los demás valores.'],
@@ -44,7 +68,7 @@ const visited = new Set();
 const player = document.createElement('span');
 player.className = 'player';
 player.setAttribute('aria-hidden','true');
-function selectRoom(index){const p=profiles[index];mark(rooms,index);
+function selectRoom(index){const p=profiles[index];byId('consult').dataset.profile = p[0];mark(rooms,index);
 visited.add(index);
 rooms[index].dataset.visited = 'true';
 rooms[index].append(player);
@@ -59,9 +83,13 @@ rooms.forEach((room,index)=>room.addEventListener('keydown',event=>{
   const neighbors = mobile
     ? [[0,1,0,2],[0,1,1,3],[2,3,0,4],[2,3,1,4],[4,4,2,4]]
     : [[0,1,0,3],[0,2,1,3],[1,2,2,4],[3,4,0,3],[3,4,2,4]];
+  if (index === rooms.length - 1 && key === 'ArrowDown') {
+    byId('desk').focus();
+    return;
+  }
   const next = neighbors[index][['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(key)];
   selectRoom(next);
   rooms[next].focus();
 }));
 selectRoom(0);selectStep(0);
-</script></body></html>
+</script><script type="module" src="./office-ui.mjs"></script></body></html>
