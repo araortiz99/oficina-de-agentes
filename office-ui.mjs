@@ -87,12 +87,6 @@ function openDesk() {
 }
 
 $("desk").addEventListener("click", openDesk);
-$("desk").addEventListener("keydown", event => {
-  if (event.key === "ArrowUp") {
-    event.preventDefault();
-    $("rooms").lastElementChild.focus();
-  }
-});
 $("consult").addEventListener("click", event => {
   selectTeam([event.currentTarget.dataset.profile]);
   $("suggestion").textContent = "";
@@ -164,7 +158,30 @@ function update(status) {
   render();
 }
 
+function renderBoard() {
+  const entries = session?.entries ?? [];
+  const latest = entries.at(-1);
+  const participants = new Set(entries.map(entry => entry.profile));
+  $("board-topic").textContent = session?.brief.topic ?? "Todavía no hay un tema en la mesa.";
+  $("table-topic").textContent = session?.brief.topic ?? "Abrir agenda";
+  $("board-status").textContent = !session ? "La junta está por empezar." :
+    (session.closed ? "Ronda cerrada" : "Ronda abierta") + " · " + participants.size + " perfiles · " + entries.length + " aportes simulados";
+  $("board-note").hidden = !latest;
+  $("board-note").textContent = latest ? "Último aporte · " + label(latest.profile) + " — " + latest.proposal : "";
+  $("board-link").hidden = !session;
+  $("board-link").href = session?.closed ? "#summary" : "#session";
+  $("board-link").textContent = session?.closed ? "Ver resumen de la junta ↓" : "Ver aportes de la junta ↓";
+  for (const seat of $("rooms").querySelectorAll(".character-seat")) {
+    const id = seat.dataset.profile;
+    const isLatest = id === latest?.profile;
+    seat.dataset.participation = isLatest ? "latest" : participants.has(id) ? "joined" : "available";
+    seat.querySelector(".character-status").textContent = isLatest ? "Último aporte" :
+      participants.has(id) ? "En la junta" : "";
+  }
+}
+
 function render() {
+  renderBoard();
   if (!session) return;
   $("session").hidden = false;
   $("session-title").textContent = session.brief.topic;

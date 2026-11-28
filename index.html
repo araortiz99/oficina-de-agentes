@@ -26,12 +26,45 @@ kbd{font:inherit;background:#574264;padding:1px 4px;color:#fff}
 @media(max-width:430px){.rooms{grid-template-columns:1fr 1fr}.room{min-height:103px}}
 
 .workbench{scroll-margin-top:1rem}.workbench label{display:block;margin:.65rem 0}.workbench input,.workbench textarea,.workbench select{width:100%;font:inherit;padding:.55rem;background:#1d1829;border:1px solid var(--line);color:var(--ink)}.workbench button,.desk,.consult{font:inherit;padding:.48rem .75rem;background:#392d4e;border:2px solid var(--line);color:#ffe3a9;min-height:44px}.desk{width:100%;margin-top:13px;text-align:left;font-weight:bold}.workbench button[type=submit]{background:#ffd191;color:#2d2139}.workbench fieldset{border:1px solid var(--line);margin:1rem 0;padding:1rem}.workbench input[type=checkbox]{width:auto;margin-right:.45rem}.workbench li{margin:.35rem 0}.team-row,.work-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}.team-row button{min-width:44px}.contribution{padding:1rem;border:1px solid var(--line);margin:1rem 0;overflow-wrap:anywhere}.contribution h4{margin:0 0 .6rem}.contribution p{white-space:pre-wrap}.workbench [hidden]{display:none}
-</style><body><div class="wrap"><header><span class="mark">✦ AgentSAP</span><span class="by">Portfolio de Andrea Ortiz</span></header><main><section class="hero"><h1>Oficina de<br>agentes<span style="color:#8255cd">.</span></h1><p>Recorré la oficina y descubrí qué aporta cada perfil a un flujo de análisis funcional y QA.</p></section>
-<div class="layout"><section class="floor" aria-label="Salas de la oficina"><p class="hud" id="map-help">Usá <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> en el mapa o tocá una sala.</p><div class="rooms" id="rooms" aria-describedby="map-help"></div><p class="hud" id="progress" aria-live="polite" style="margin:15px 0 0"></p><button type="button" class="desk" id="desk">▣ Mesa de trabajo</button><div class="core">✦ Base de conocimiento<small>Reglas, evidencias y decisiones con fuente y versión.</small></div></section><section class="panel" id="profile" aria-live="polite"><p id="profile-id" class="profile-code"></p><h2 id="profile-title"></h2><p id="profile-desc"></p><dl><dt>Recibe</dt><dd id="profile-in"></dd><dt>Entrega</dt><dd id="profile-out"></dd></dl><button type="button" class="consult" id="consult">Consultar a este perfil</button></section></div>
+
+/* Meeting room scene */
+.meeting-room{padding:clamp(9px,2vw,19px)}
+.meeting-board{margin:0 0 13px;padding:.7rem .9rem;background:#244139;border:5px solid #a47356;box-shadow:4px 4px #191526;color:#fff0cf;overflow-wrap:anywhere}
+.meeting-board h2{margin:0;font:700 1.2rem Consolas,monospace}
+.meeting-board p{margin:.35rem 0;line-height:1.35}
+#board-status{color:#c9ecd3;font-size:.92rem}
+.meeting-map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-areas:'a a b b c c' '. table table table table .' 'd d d e e e';gap:12px}
+.meeting-map .character-seat{grid-column:auto;min-width:0;min-height:102px;padding:4px 3px 8px;border-top-width:4px;background:linear-gradient(#f9f3ff,var(--room));word-break:normal;overflow-wrap:anywhere}
+.character-seat:nth-of-type(2){grid-area:a}.character-seat:nth-of-type(3){grid-area:b}.character-seat:nth-of-type(4){grid-area:c}.character-seat:nth-of-type(5){grid-area:d}.character-seat:nth-of-type(6){grid-area:e}
+.meeting-map .character-seat::after{width:26px;left:calc(50% - 13px)}
+.character-sprite{display:block;width:56px;height:56px;margin:auto;image-rendering:pixelated}
+.character-role{font-size:.82rem;font-weight:650}
+.character-status:empty{display:none}
+.character-status{display:block;margin:3px 0 0;font-size:.7rem;font-weight:750;color:#39245f}
+.character-seat[data-participation="latest"]{outline:3px solid #75d4ac;outline-offset:2px}
+.meeting-map .meeting-table{grid-area:table;text-align:center;margin:0;min-width:0;padding:.72rem .3rem;background:repeating-linear-gradient(0deg,#8a4e40 0 14px,#764239 14px 16px);box-shadow:0 6px #462634;border:4px solid #e0a467;color:#fff3d7;overflow-wrap:anywhere}
+.meeting-table strong,.meeting-table small,.table-props{display:block}
+.table-props{color:#ffe5ab;margin-bottom:.15rem}
+.meeting-progress{margin:15px 0 0}
+</style><body><div class="wrap"><header><span class="mark">✦ AgentSAP</span><span class="by">Portfolio de Andrea Ortiz</span></header><main><section class="hero"><h1>Oficina de<br>agentes<span style="color:#8255cd">.</span></h1><p>Elegí un personaje, llevá un tema a la mesa y seguí los aportes de la junta en la pizarra.</p></section>
+<div class="layout"><section class="floor meeting-room" aria-label="Sala de juntas RPG">
+<div class="meeting-board" aria-labelledby="board-title">
+<h2 id="board-title">Pizarra</h2>
+<p id="board-topic">Todavía no hay un tema en la mesa.</p>
+<p id="board-status" aria-live="polite">La junta está por empezar.</p>
+<p id="board-note" hidden></p>
+<a id="board-link" href="#session" hidden>Ver aportes de la junta ↓</a>
+</div>
+<p class="hud" id="map-help">Usá las flechas o tocá un personaje. Entrá a la mesa para abrir la agenda.</p>
+<div class="rooms meeting-map" id="rooms" aria-describedby="map-help">
+<button type="button" class="desk meeting-table" id="desk"><span aria-hidden="true" class="table-props">▤　▣　▤</span><strong>Mesa de temas</strong><small id="table-topic">Abrir agenda</small></button>
+</div>
+<p class="hud meeting-progress" id="progress" aria-live="polite"></p>
+</section><section class="panel" id="profile" aria-live="polite"><p id="profile-id" class="profile-code"></p><h2 id="profile-title"></h2><p id="profile-desc"></p><dl><dt>Recibe</dt><dd id="profile-in"></dd><dt>Entrega</dt><dd id="profile-out"></dd></dl><button type="button" class="consult" id="consult">Conversar con este personaje</button></section></div>
 <section class="demo" aria-labelledby="demo-title"><h2 id="demo-title">Probá un recorrido</h2><p>Demo interactiva · Un formulario debe avisar cuando falta completar un campo obligatorio.</p><div class="actions" id="steps"></div><div class="out" aria-live="polite"><strong id="step-title"></strong><p id="step-text"></p></div><p>La demo muestra entregas ilustrativas. En el flujo de trabajo, el equipo revisa los borradores y confirma los resultados con evidencia.</p></section>
 
 <section class="demo workbench" id="workbench" aria-labelledby="desk-title">
-<h2 id="desk-title">Mesa de trabajo</h2>
+<h2 id="desk-title">Agenda de la junta</h2>
 <p>Demo pública con respuestas simuladas. Usá temas y contexto ficticios.</p>
 <form id="brief">
 <label>Tema <input id="topic" required maxlength="180"></label>
@@ -40,7 +73,7 @@ kbd{font:inherit;background:#574264;padding:1px 4px;color:#fff}
 <div class="work-actions"><button type="button" id="sample">Cargar ejemplo de formulario</button><button type="button" id="suggest">Sugerir equipo</button></div>
 <p id="suggestion" role="status"></p>
 <fieldset><legend>Perfiles y orden de intervención</legend><div id="choices"></div><ol id="order"></ol></fieldset>
-<button type="submit">Iniciar sesión de trabajo</button>
+<button type="submit">Iniciar junta</button>
 </form>
 <p id="office-status" role="status"></p>
 <section id="session" hidden aria-labelledby="session-title">
@@ -61,7 +94,81 @@ const profiles=[
 ];
 const byId=id=>document.getElementById(id);
 function addButtons(container,render,onClick){return profiles.map((profile,index)=>{const button=document.createElement('button');button.type='button';render(button,profile);button.addEventListener('click',()=>onClick(index));byId(container).append(button);return button})}
-const rooms=addButtons('rooms',(button,p)=>{button.className='room';button.style.setProperty('--room',p[3]);const icon=document.createElement('span');icon.className='icon';icon.setAttribute('aria-hidden','true');icon.textContent=p[2];const label=document.createElement('strong');label.textContent=p[1];button.append(icon,label)},selectRoom);
+const characters = [
+  { name: 'Lía', hair: '#47304c', skin: '#eab78d', shirt: '#6f559e', accent: '#f9d57e', style: 0 },
+  { name: 'Nico', hair: '#272c46', skin: '#c98b6c', shirt: '#4577a1', accent: '#bce9ff', style: 1 },
+  { name: 'Mora', hair: '#9e4257', skin: '#f0bb96', shirt: '#45866a', accent: '#fbc3ee', style: 2 },
+  { name: 'Teo', hair: '#3c2b32', skin: '#aa7053', shirt: '#a45839', accent: '#ffdb91', style: 3 },
+  { name: 'Vera', hair: '#e2b65e', skin: '#d2927a', shirt: '#904770', accent: '#ebd6ff', style: 4 },
+];
+
+function drawCharacter(character) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 20;
+  canvas.className = 'character-sprite';
+  canvas.setAttribute('aria-hidden', 'true');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return canvas;
+  function pixel(color, x, y, width, height) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, width, height);
+  }
+  const outline = '#272038';
+  pixel('#47344e', 4, 18, 12, 1);
+  pixel(outline, 5, 2, 10, 10);
+  pixel(outline, 4, 4, 12, 7);
+  pixel(character.hair, 6, 3, 8, 3);
+  pixel(character.hair, 5, 5, 10, 4);
+  pixel(character.skin, 6, 6, 8, 5);
+  pixel(character.hair, 6, 5, 3, 2);
+  pixel(outline, 7, 8, 1, 1);
+  pixel(outline, 12, 8, 1, 1);
+  pixel(outline, 4, 11, 12, 5);
+  pixel(character.shirt, 5, 12, 10, 3);
+  pixel(character.skin, 5, 14, 2, 1);
+  pixel(character.skin, 13, 14, 2, 1);
+  pixel(outline, 6, 16, 3, 2);
+  pixel(outline, 11, 16, 3, 2);
+  pixel(character.accent, 9, 12, 2, 2);
+  if (character.style === 0) pixel(character.accent, 12, 5, 3, 2);
+  if (character.style === 1) {
+    pixel(character.accent, 6, 7, 3, 1);
+    pixel(character.accent, 11, 7, 3, 1);
+    pixel(outline, 9, 8, 2, 1);
+  }
+  if (character.style === 2) {
+    pixel(character.hair, 3, 7, 2, 5);
+    pixel(character.hair, 15, 7, 2, 5);
+    pixel(character.accent, 3, 6, 2, 1);
+    pixel(character.accent, 15, 6, 2, 1);
+  }
+  if (character.style === 3) {
+    pixel(outline, 4, 3, 12, 3);
+    pixel(character.accent, 5, 3, 10, 2);
+    pixel(character.shirt, 3, 5, 14, 1);
+  }
+  if (character.style === 4) {
+    pixel(character.hair, 13, 3, 3, 5);
+    pixel(character.accent, 14, 8, 1, 2);
+  }
+  return canvas;
+}
+
+const rooms=addButtons('rooms',(button,p)=>{
+  const character=characters[profiles.indexOf(p)];
+  button.className='room character-seat';
+  button.dataset.profile=p[0];
+  button.style.setProperty('--room',p[3]);
+  button.setAttribute('aria-label',character.name+' · '+p[1]);
+  const name=document.createElement('strong');
+  name.textContent=character.name;
+  const role=document.createElement('span');
+  role.className='character-role';
+  role.textContent=p[1];
+  const status=document.createElement('small');
+  status.className='character-status';
+  button.append(drawCharacter(character),name,role,status);
+},selectRoom);
 const steps=addButtons('steps',(button,p)=>{button.textContent=p[1]},selectStep);
 function mark(buttons,index){buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))}
 const visited = new Set();
@@ -72,24 +179,19 @@ function selectRoom(index){const p=profiles[index];byId('consult').dataset.profi
 visited.add(index);
 rooms[index].dataset.visited = 'true';
 rooms[index].append(player);
-byId('progress').textContent = 'Salas exploradas: ' + visited.size + ' / ' + profiles.length;
+byId('progress').textContent = 'Personajes conocidos: ' + visited.size + ' / ' + profiles.length;
 ['profile-id','profile-title','profile-desc','profile-in','profile-out'].forEach((id,i)=>byId(id).textContent=p[[0,1,4,5,6][i]])}
 function selectStep(index){const p=profiles[index];mark(steps,index);byId('step-title').textContent=p[7];byId('step-text').textContent=p[8]}
-rooms.forEach((room,index)=>room.addEventListener('keydown',event=>{
-  const key = event.key;
-  if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)) return;
+const desks = [...rooms, byId('desk')];
+const directions = ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'];
+const neighbors = [[0,1,0,5],[0,2,1,5],[1,2,2,5],[3,4,5,3],[3,4,5,4],[3,4,1,3]];
+desks.forEach((seat,index)=>seat.addEventListener('keydown', event=>{
+  const direction = directions.indexOf(event.key);
+  if (direction < 0) return;
   event.preventDefault();
-  const mobile = window.matchMedia('(max-width:430px)').matches;
-  const neighbors = mobile
-    ? [[0,1,0,2],[0,1,1,3],[2,3,0,4],[2,3,1,4],[4,4,2,4]]
-    : [[0,1,0,3],[0,2,1,3],[1,2,2,4],[3,4,0,3],[3,4,2,4]];
-  if (index === rooms.length - 1 && key === 'ArrowDown') {
-    byId('desk').focus();
-    return;
-  }
-  const next = neighbors[index][['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(key)];
-  selectRoom(next);
-  rooms[next].focus();
+  const next = neighbors[index][direction];
+  if (next < rooms.length) selectRoom(next);
+  desks[next].focus();
 }));
 selectRoom(0);selectStep(0);
 </script><script type="module" src="./office-ui.mjs"></script></body></html>
