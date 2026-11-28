@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explorá la oficina de agentes de Andrea Ortiz. Cinco perfiles especializados y una demo interactiva del flujo de QA."><title>Oficina de agentes · Andrea Ortiz</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#272445;background:#f8f5ff;--ink:#272445;--muted:#625b79;--purple:#5c36a5;--line:#ded4f1;--paper:#fffcff}*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #7d49cb;outline-offset:4px}a{color:var(--purple)}.wrap{max-width:1150px;margin:auto;padding:0 clamp(16px,4vw,54px)}header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:24px 0;border-bottom:1px solid var(--line)}.mark{font-weight:850}.by{color:var(--muted)}.hero{padding:clamp(38px,8vw,88px) 0 33px;max-width:710px}.hero h1{font-size:clamp(44px,8.5vw,100px);letter-spacing:-.075em;line-height:.95;margin:0 0 22px}.hero p{max-width:570px;color:var(--muted);font-size:clamp(17px,2vw,21px);line-height:1.55;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:18px;align-items:start}.floor{border:1px solid var(--line);border-radius:25px;padding:16px;background-color:#eee6fc;background-image:radial-gradient(#c5b5e4 1px,transparent 1px);background-size:14px 14px}.rooms{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.room{grid-column:span 2;text-align:left;min-width:0;min-height:132px;border:1px solid #cabbdf;border-radius:15px;background:var(--room);color:var(--ink);padding:13px;box-shadow:0 3px 0 #cdbedf;transition:transform .18s}.room:hover{transform:translateY(-2px)}.room[aria-pressed=true]{border:2px solid var(--purple);box-shadow:0 3px 0 #9c79d0}.room strong,.room span{display:block}.room strong{line-height:1.2}.room .icon{font-size:29px;margin-bottom:12px}.room:nth-child(n+4){grid-column:span 3}.core{margin:13px 0 0;padding:14px 16px;background:#32244d;color:#fff;border-radius:12px;font-weight:650}.core small{display:block;color:#e8dbff;font-size:.88rem;font-weight:500;margin-top:4px}.panel,.demo{border:1px solid var(--line);border-radius:24px;background:var(--paper);padding:clamp(16px,3vw,24px)}.panel h2,.demo h2{margin:.2rem 0 .65rem;letter-spacing:-.035em}.panel p,.demo p{color:var(--muted);line-height:1.55}.panel dl{margin:1.15rem 0 0}.panel dt{font-weight:750}.panel dd{margin:3px 0 12px;color:var(--muted);line-height:1.45}.demo{margin:20px 0 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{color:var(--purple);background:#f4edff;border:1px solid var(--line);border-radius:100px;padding:8px 13px}.actions button[aria-pressed=true]{background:var(--purple);color:white}.out{margin-top:14px;padding:12px 15px;border-left:4px solid #9e76d7;background:#f6f1fd;border-radius:8px;line-height:1.55}.out p{margin:5px 0 0}.footer{padding:24px 0 35px;color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}}@media(max-width:430px){.rooms{grid-template-columns:1fr 1fr}.room,.room:nth-child(n+4){grid-column:auto}.room:last-child{grid-column:1/-1}.room{min-height:95px}.room .icon{margin-bottom:5px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root{--ink:#f8eac9;--muted:#d5c4d8;--purple:#ffd191;--line:#80659a;--paper:#262139;background:#191526;color:var(--ink);color-scheme:dark}
+body{background:radial-gradient(ellipse at top,#382949,transparent 42rem),#191526}
+header{border-bottom:2px solid #59476e}.mark,.by,.hud,.profile-code,.room strong{font-family:Consolas,monospace}
+.mark{color:#ffd191}.hero{padding-top:clamp(28px,5vw,62px)}.hero h1{font-family:Consolas,monospace;letter-spacing:-.065em;font-size:clamp(39px,7vw,79px);text-shadow:4px 4px #624578}
+.floor,.panel,.demo{border-radius:0;border:2px solid var(--line);box-shadow:5px 5px #100d18}
+.floor{background:repeating-conic-gradient(#342a47 0% 25%,#3d3051 0% 50%) 0 0 / 24px 24px}
+.rooms{grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.room{position:relative;isolation:isolate;border-radius:0;min-height:124px;border:3px solid #493351;border-top:8px solid #866994;box-shadow:0 5px #20182d,inset 0 -5px #0002;background:repeating-linear-gradient(0deg,#0000 0 14px,#4a286911 14px 16px),var(--room);color:#292037;padding:9px;text-align:center;line-height:1.22}
+.room::after{content:'';position:absolute;bottom:-5px;left:calc(50% - 10px);width:20px;height:7px;background:#634b77;border:2px solid #312740}
+.room[aria-pressed=true]{border:3px solid #ffcb79;border-top-width:8px;box-shadow:0 0 0 2px #32203b,0 5px #20182d}.room[aria-pressed=true]::after{background:#ffcb79}
+.room .icon{height:38px;margin:2px auto 6px;display:grid;place-items:center;font-size:26px}
+.room strong{font-size:clamp(13px,2vw,17px)}
+.room[data-visited=true]::before{content:'✓';position:absolute;top:0;right:5px;color:#243b2b;font-weight:900}
+.core{border:2px solid #a288bd;border-radius:0;background:#252036;color:#ffe3a9}
+.hud{margin:0 0 12px;padding:8px 10px;background:#1d1829;border:2px solid #8d70a5;color:#ffe3a9;font-size:.9rem}
+.player{position:absolute;z-index:2;left:6px;bottom:10px;width:18px;height:22px;background:linear-gradient(#382545 0 22%,#edc69e 22% 54%,#9457b5 54% 82%,#49304e 82%);clip-path:polygon(20% 0,80% 0,80% 12%,100% 12%,100% 77%,80% 77%,80% 100%,60% 100%,60% 84%,40% 84%,40% 100%,20% 100%,20% 77%,0 77%,0 12%,20% 12%);image-rendering:pixelated;pointer-events:none}
+.panel{min-height:265px}.profile-code{font-size:.9rem;color:#e4aef7!important}
+.actions button{border-radius:0;color:#ffe3a9;background:#392d4e;border:2px solid #80659a}
+.actions button[aria-pressed=true]{background:#ffd191;color:#2d2139}.out{background:#362947;border-radius:0;border-color:#e8ad73}
+kbd{font:inherit;background:#574264;padding:1px 4px;color:#fff}
+@media(max-width:430px){.rooms{grid-template-columns:1fr 1fr}.room{min-height:103px}}
+</style><body><div class="wrap"><header><span class="mark">✦ AgentSAP</span><span class="by">Portfolio de Andrea Ortiz</span></header><main><section class="hero"><h1>Oficina de<br>agentes<span style="color:#8255cd">.</span></h1><p>Recorré la oficina y descubrí qué aporta cada perfil a un flujo de análisis funcional y QA.</p></section>
+<div class="layout"><section class="floor" aria-label="Salas de la oficina"><p class="hud" id="map-help">Usá <kbd>←</kbd> <kbd>↑</kbd> <kbd>↓</kbd> <kbd>→</kbd> en el mapa o tocá una sala.</p><div class="rooms" id="rooms" aria-describedby="map-help"></div><p class="hud" id="progress" aria-live="polite" style="margin:15px 0 0"></p><div class="core">✦ Base de conocimiento<small>Reglas, evidencias y decisiones con fuente y versión.</small></div></section><section class="panel" id="profile" aria-live="polite"><p id="profile-id" class="profile-code"></p><h2 id="profile-title"></h2><p id="profile-desc"></p><dl><dt>Recibe</dt><dd id="profile-in"></dd><dt>Entrega</dt><dd id="profile-out"></dd></dl></section></div>
+<section class="demo" aria-labelledby="demo-title"><h2 id="demo-title">Probá un recorrido</h2><p>Demo interactiva · Un formulario debe avisar cuando falta completar un campo obligatorio.</p><div class="actions" id="steps"></div><div class="out" aria-live="polite"><strong id="step-title"></strong><p id="step-text"></p></div><p>La demo muestra entregas ilustrativas. En el flujo de trabajo, el equipo revisa los borradores y confirma los resultados con evidencia.</p></section></main><footer class="footer">Andrea Ortiz · Análisis funcional, QA y automatización</footer></div>
+<script>
+const profiles=[
+['functional-designer','Diseño funcional','📘','#e4edff','Convierte una necesidad en reglas observables.','Necesidad, proceso y fuentes disponibles.','Reglas, criterios de aceptación y preguntas abiertas.','Criterio propuesto','Si el campo obligatorio está vacío, el formulario indica cuál falta y conserva los demás valores.'],
+['qas-designer','Diseño QA','🔎','#eadfff','Diseña pruebas trazables a cada criterio.','Reglas y criterios versionados.','Casos de prueba, resultados esperados y brechas de cobertura.','Casos propuestos','Probar el envío con el campo completo y con el campo vacío. Vincular ambos casos al criterio.'],
+['test-data-preparer','Datos de prueba','🧪','#dff6e9','Prepara variantes reproducibles y documenta su origen.','Casos de prueba y restricciones del entorno.','Datos preparados o solicitudes concretas de información.','Datos sintéticos','Preparar dos formularios idénticos salvo por el campo obligatorio. Registrar qué variante corresponde a cada caso.'],
+['automation-implementer','Automatización','⚙️','#ffedcf','Traduce un diseño revisado en una verificación repetible.','Diseño aprobado, datos y entorno autorizado.','Scripts, adaptadores y verificaciones de la automatización.','Plan de automatización','Parametrizar las dos variantes y verificar el envío, el aviso del campo y la conservación de los demás valores.'],
+['qa-execution-reporter','Resultados QA','📊','#ffe1ee','Consolida resultados y vincula cada conclusión con su evidencia.','Registros de ejecución, casos y evidencias.','Reporte trazable con resultados, incidencias y pendientes.','Reporte de ejemplo','Los dos casos quedan pendientes de ejecución. El informe pide un registro o captura por variante antes de documentar el resultado.']
+];
+const byId=id=>document.getElementById(id);
+function addButtons(container,render,onClick){return profiles.map((profile,index)=>{const button=document.createElement('button');button.type='button';render(button,profile);button.addEventListener('click',()=>onClick(index));byId(container).append(button);return button})}
+const rooms=addButtons('rooms',(button,p)=>{button.className='room';button.style.setProperty('--room',p[3]);const icon=document.createElement('span');icon.className='icon';icon.setAttribute('aria-hidden','true');icon.textContent=p[2];const label=document.createElement('strong');label.textContent=p[1];button.append(icon,label)},selectRoom);
+const steps=addButtons('steps',(button,p)=>{button.textContent=p[1]},selectStep);
+function mark(buttons,index){buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))}
+const visited = new Set();
+const player = document.createElement('span');
+player.className = 'player';
+player.setAttribute('aria-hidden','true');
+function selectRoom(index){const p=profiles[index];mark(rooms,index);
+visited.add(index);
+rooms[index].dataset.visited = 'true';
+rooms[index].append(player);
+byId('progress').textContent = 'Salas exploradas: ' + visited.size + ' / ' + profiles.length;
+['profile-id','profile-title','profile-desc','profile-in','profile-out'].forEach((id,i)=>byId(id).textContent=p[[0,1,4,5,6][i]])}
+function selectStep(index){const p=profiles[index];mark(steps,index);byId('step-title').textContent=p[7];byId('step-text').textContent=p[8]}
+rooms.forEach((room,index)=>room.addEventListener('keydown',event=>{
+  const key = event.key;
+  if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(key)) return;
+  event.preventDefault();
+  const mobile = window.matchMedia('(max-width:430px)').matches;
+  const neighbors = mobile
+    ? [[0,1,0,2],[0,1,1,3],[2,3,0,4],[2,3,1,4],[4,4,2,4]]
+    : [[0,1,0,3],[0,2,1,3],[1,2,2,4],[3,4,0,3],[3,4,2,4]];
+  const next = neighbors[index][['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(key)];
+  selectRoom(next);
+  rooms[next].focus();
+}));
+selectRoom(0);selectStep(0);
+</script></body></html>
